@@ -1,0 +1,3413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cander & Zanna — Content Strategy & Brand Roadmap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --sf-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --white: #FFFFFF;
+            --off-white: #FBFBFD;
+            --gray-50: #F5F5F7;
+            --gray-100: #E8E8ED;
+            --gray-200: #D2D2D7;
+            --gray-300: #AEAEB2;
+            --gray-400: #86868B;
+            --gray-500: #6E6E73;
+            --gray-600: #48484A;
+            --gray-700: #3A3A3C;
+            --gray-800: #2C2C2E;
+            --gray-900: #1D1D1F;
+            --black: #000000;
+            --gold: #C4A265;
+            --gold-light: rgba(196, 162, 101, 0.12);
+
+            --glass-white: rgba(255, 255, 255, 0.72);
+            --glass-white-heavy: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-border-subtle: rgba(0, 0, 0, 0.06);
+            --glass-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
+            --glass-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --glass-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
+            --glass-shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.10);
+
+            --radius-xs: 8px;
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-2xl: 36px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--sf-font);
+            background: var(--off-white);
+            color: var(--gray-900);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+            overflow-x: hidden;
+            font-size: 17px;
+        }
+
+        ::selection { background: rgba(0, 0, 0, 0.08); }
+
+        /* ========== BACKGROUND ========== */
+        .bg-decoration {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1; overflow: hidden;
+            background: var(--off-white);
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+        }
+
+        .bg-orb-1 {
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(196,162,101,0.08), transparent 70%);
+            top: -15%; right: -10%;
+            animation: orbFloat1 28s ease-in-out infinite;
+        }
+
+        .bg-orb-2 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(180,180,195,0.18), transparent 70%);
+            bottom: -10%; left: -10%;
+            animation: orbFloat2 32s ease-in-out infinite;
+        }
+
+        .bg-orb-3 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(210,210,220,0.15), transparent 70%);
+            top: 45%; left: 38%;
+            animation: orbFloat3 22s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(-40px, 30px); }
+            66% { transform: translate(20px, -20px); }
+        }
+        @keyframes orbFloat2 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -25px); }
+            66% { transform: translate(-20px, 15px); }
+        }
+        @keyframes orbFloat3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 20px); }
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 0 2rem;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-logo-dot {
+            width: 6px; height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links a:hover { color: var(--gray-900); }
+
+        .nav-cta-btn {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-900);
+            background: var(--glass-white);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border-subtle);
+            padding: 0.45rem 1.1rem;
+            border-radius: 980px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--glass-shadow-sm);
+        }
+
+        .nav-cta-btn:hover {
+            background: var(--glass-white-heavy);
+            box-shadow: var(--glass-shadow-md);
+            transform: scale(1.02);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* ========== SCROLL PROGRESS ========== */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gray-900);
+            z-index: 1001;
+            transition: width 0.1s linear;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .hero-content { max-width: 860px; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--glass-white);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: 980px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+            box-shadow: var(--glass-shadow-sm);
+            letter-spacing: 0.01em;
+        }
+
+        .hero-eyebrow .dot {
+            width: 5px; height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.048em;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .brand-em {
+            color: var(--gray-400);
+            font-weight: 300;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 0.85rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3.5rem;
+            margin-top: 4.5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-label {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .meta-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            letter-spacing: -0.02em;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.6rem;
+            background: var(--glass-white-heavy);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: 980px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-900);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--glass-shadow-sm);
+            letter-spacing: -0.01em;
+        }
+
+        .btn-glass:hover {
+            background: var(--white);
+            box-shadow: var(--glass-shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-glass i { font-size: 0.8rem; }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.6rem;
+            background: var(--gray-900);
+            border: none;
+            border-radius: 980px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--white);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+            letter-spacing: -0.01em;
+        }
+
+        .btn-dark:hover {
+            background: var(--black);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
+            transform: translateY(-2px);
+        }
+
+        .btn-dark i { font-size: 0.8rem; }
+
+        /* ========== SECTIONS ========== */
+        section { padding: 6rem 2rem; }
+
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-label i { font-size: 0.65rem; }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.038em;
+            line-height: 1.08;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+            max-width: 580px;
+            line-height: 1.6;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header-centered {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header-centered .section-subtitle {
+            margin: 0 auto;
+        }
+
+        /* ========== GLASS CARDS ========== */
+        .glass-card {
+            background: var(--glass-white-heavy);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--glass-shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            box-shadow: var(--glass-shadow-hover);
+            transform: translateY(-3px);
+            border-color: rgba(0,0,0,0.07);
+        }
+
+        .glass-card-flat {
+            background: var(--glass-white-heavy);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--glass-shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card-flat::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+            pointer-events: none;
+        }
+
+        /* ========== POSITIONING QUOTE ========== */
+        .positioning-quote {
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+
+        .positioning-quote-mark {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--gray-200);
+            font-family: Georgia, serif;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .positioning-quote-text {
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            font-weight: 300;
+            color: var(--gray-700);
+            line-height: 1.6;
+            letter-spacing: -0.02em;
+            font-style: italic;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .positioning-quote-text strong {
+            color: var(--gray-900);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .positioning-quote-attr {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* ========== OVERVIEW GRID ========== */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .overview-item {
+            padding: 2.25rem 1.75rem;
+            text-align: left;
+        }
+
+        .overview-icon {
+            width: 44px; height: 44px;
+            background: var(--gray-50);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            color: var(--gray-900);
+        }
+
+        .overview-item h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.015em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .overview-item p {
+            font-size: 0.88rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ========== DATA TABLE ========== */
+        .table-card { padding: 0; overflow: hidden; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            padding: 0.9rem 1.5rem;
+            text-align: left;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--gray-50);
+            border-top: 1px solid var(--glass-border-subtle);
+            border-bottom: 1px solid var(--glass-border-subtle);
+        }
+
+        .data-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.86rem;
+            color: var(--gray-600);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            line-height: 1.55;
+            vertical-align: top;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table td strong {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+
+        .data-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(0,0,0,0.015);
+        }
+
+        /* ========== PILLAR CARDS ========== */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .pillar-card { padding: 2.75rem; }
+
+        .pillar-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .pillar-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px; height: 48px;
+            background: var(--gray-900);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+        }
+
+        .pillar-header-text { flex: 1; min-width: 240px; }
+
+        .pillar-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.35rem;
+            line-height: 1.25;
+        }
+
+        .pillar-tagline {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            line-height: 1.55;
+        }
+
+        .pillar-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            padding: 1.1rem 1.25rem;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+        }
+
+        .pillar-meta-item-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 3px;
+        }
+
+        .pillar-meta-item-value {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--gray-900);
+            line-height: 1.4;
+        }
+
+        .pillar-section-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .pillar-segments {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .pillar-segment {
+            padding: 0.9rem 1.1rem;
+            background: rgba(0,0,0,0.02);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .pillar-segment strong {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+
+        .pillar-purpose {
+            margin-top: 1.5rem;
+            padding: 1.1rem 1.25rem;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            display: flex;
+            gap: 12px;
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .pillar-purpose i {
+            color: var(--gray-400);
+            font-size: 0.85rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .pillar-purpose strong {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+
+        .cta-style {
+            margin-top: 1.1rem;
+            display: flex;
+            gap: 10px;
+            font-size: 0.83rem;
+            color: var(--gray-500);
+            font-style: italic;
+            line-height: 1.55;
+            padding-left: 1rem;
+            border-left: 2px solid var(--gray-200);
+        }
+
+        /* ========== SERIES INSIDE PILLAR ========== */
+        .series-block {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.018);
+            border-radius: var(--radius-md);
+            border-left: 2px solid var(--gray-900);
+        }
+
+        .series-block h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.015em;
+        }
+
+        .series-block-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .series-block p {
+            font-size: 0.86rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ========== BEAT TIMELINE ========== */
+        .beat-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 1.25rem 0;
+        }
+
+        .beat-row {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0;
+            overflow: hidden;
+            border-radius: 0;
+            transition: all 0.2s ease;
+        }
+
+        .beat-row:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+        .beat-row:last-child { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+
+        .beat-time {
+            background: var(--gray-900);
+            color: rgba(255,255,255,0.7);
+            padding: 14px 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .beat-body {
+            background: rgba(0,0,0,0.025);
+            padding: 14px 18px;
+        }
+
+        .beat-body h5 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 3px;
+            letter-spacing: -0.01em;
+        }
+
+        .beat-body p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* ========== SCRIPT BLOCK ========== */
+        .script-card {
+            margin-top: 1.5rem;
+            background: var(--gray-900);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .script-card-header {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .script-card-header span {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .script-card-header-dot {
+            width: 5px; height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .script-body {
+            padding: 1.5rem;
+        }
+
+        .script-direction {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            font-style: italic;
+            margin-bottom: 0.6rem;
+            padding-left: 0.75rem;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            line-height: 1.5;
+        }
+
+        .script-line {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.82);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .script-end {
+            margin-top: 1.25rem;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* ========== DARK FEATURE CARD ========== */
+        .dark-feature-card {
+            padding: 3rem 2.75rem;
+            background: var(--gray-900);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-feature-card::before {
+            content: '';
+            position: absolute;
+            top: -40%; left: -20%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(196,162,101,0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .dark-feature-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 980px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .dark-feature-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+            position: relative;
+            margin-bottom: 0.85rem;
+        }
+
+        .dark-feature-body {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.62);
+            line-height: 1.65;
+            position: relative;
+            max-width: 680px;
+        }
+
+        /* ========== WEEK CARDS ========== */
+        .week-card { padding: 2.5rem; margin-bottom: 1.25rem; }
+
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            margin-bottom: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: var(--gray-900);
+            color: var(--white);
+            border-radius: 980px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .week-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.03em;
+        }
+
+        .week-theme {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            font-style: italic;
+            margin-bottom: 1.75rem;
+            line-height: 1.55;
+        }
+
+        .week-day-grid { display: grid; gap: 0.7rem; }
+
+        .week-day-row {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1rem;
+            align-items: start;
+            padding: 1rem 1.1rem;
+            background: rgba(0,0,0,0.022);
+            border-radius: var(--radius-md);
+            transition: background 0.25s ease;
+        }
+
+        .week-day-row:hover { background: rgba(0,0,0,0.035); }
+
+        .week-day-label {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .week-day-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-transform: uppercase;
+            letter-spacing: 0.055em;
+        }
+
+        .week-day-pillar {
+            font-size: 0.65rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .week-day-content {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            line-height: 1.55;
+        }
+
+        .week-day-content strong {
+            color: var(--gray-900);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .week-day-format {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+            font-weight: 500;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .week-extra {
+            margin-top: 1.1rem;
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            display: flex;
+            gap: 11px;
+            align-items: flex-start;
+            font-size: 0.86rem;
+            color: var(--gray-600);
+            line-height: 1.55;
+        }
+
+        .week-extra i {
+            color: var(--gray-400);
+            margin-top: 2px;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .week-extra strong { color: var(--gray-900); font-weight: 600; }
+
+        /* ========== TAB NAV ========== */
+        .tab-nav {
+            display: flex;
+            gap: 0.4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            padding: 5px;
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-subtle);
+            border-radius: 980px;
+            box-shadow: var(--glass-shadow-sm);
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.2rem;
+            background: transparent;
+            border: none;
+            border-radius: 980px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: -0.01em;
+        }
+
+        .tab-btn:hover { color: var(--gray-900); }
+
+        .tab-btn.active {
+            background: var(--gray-900);
+            color: var(--white);
+        }
+
+        .tab-content { display: none; }
+
+        .tab-content.active {
+            display: block;
+            animation: tabFadeIn 0.4s ease;
+        }
+
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== PRODUCTION CARDS ========== */
+        .production-card { padding: 2.5rem; margin-bottom: 1.1rem; }
+
+        .production-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .production-day-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            background: var(--gray-50);
+            border-radius: 980px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .production-pillar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            background: var(--gray-900);
+            color: var(--white);
+            border-radius: 980px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .production-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.025em;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .production-section { margin-bottom: 1.5rem; }
+        .production-section:last-child { margin-bottom: 0; }
+
+        .production-section-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.65rem;
+        }
+
+        .production-section-body {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .production-section-body p { margin-bottom: 0.5rem; }
+        .production-section-body p:last-child { margin-bottom: 0; }
+
+        .production-list { display: grid; gap: 0.45rem; }
+
+        .production-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 0.86rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            padding: 0.3rem 0;
+        }
+
+        .production-list-num {
+            width: 20px; height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-50);
+            border-radius: 50%;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ========== GROWTH PHASES ========== */
+        .growth-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .growth-phase-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .growth-phase-card:nth-child(3) {
+            background: var(--gray-900);
+            color: var(--white);
+        }
+
+        .growth-phase-inner {
+            padding: 2.25rem 2rem;
+        }
+
+        .growth-phase-card:nth-child(3) .glass-card::before {
+            display: none;
+        }
+
+        .growth-phase-number {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .growth-phase-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.35rem;
+        }
+
+        .growth-phase-duration {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .growth-phase-card:nth-child(3) .growth-phase-duration {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .growth-list {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .growth-list li {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            line-height: 1.55;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .growth-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 5px;
+            height: 1px;
+            background: var(--gray-300);
+        }
+
+        .growth-phase-card-dark {
+            padding: 2.25rem 2rem;
+            background: var(--gray-900);
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .growth-phase-card-dark::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            pointer-events: none;
+        }
+
+        .growth-phase-card-dark .growth-phase-title {
+            color: var(--white);
+        }
+
+        .growth-phase-card-dark .growth-list li {
+            color: rgba(255,255,255,0.55);
+        }
+
+        .growth-phase-card-dark .growth-list li::before {
+            background: var(--gold);
+        }
+
+        /* ========== PLATFORM GRID ========== */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        .platform-card { padding: 2rem; }
+
+        .platform-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .platform-role {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+
+        .platform-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .platform-mini-table th {
+            text-align: left;
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .platform-mini-table td {
+            padding: 0.65rem 0.65rem 0.65rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.035);
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            line-height: 1.4;
+            vertical-align: top;
+        }
+
+        .platform-mini-table td:first-child {
+            font-weight: 600;
+            color: var(--gray-900);
+            width: 40%;
+        }
+
+        .platform-mini-table tr:last-child td { border-bottom: none; }
+
+        /* ========== KPI GRID ========== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        .kpi-card {
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+
+        .kpi-note {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            line-height: 1.5;
+        }
+
+        /* ========== TIMELINE ========== */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1.5rem;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:last-child { border-bottom: none; }
+
+        .timeline-item:hover { background: transparent; }
+
+        .timeline-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .timeline-month {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .timeline-phase {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .timeline-right h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .timeline-right p {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ========== ADVANTAGE BLOCK ========== */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .advantage-col { padding: 2.5rem 2.25rem; }
+
+        .advantage-col h3 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 1.5rem;
+        }
+
+        .advantage-col.neutral h3 { color: var(--gray-400); }
+        .advantage-col.premium h3 { color: var(--white); }
+
+        .advantage-col.premium {
+            background: var(--gray-900);
+        }
+
+        .advantage-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .advantage-list li {
+            font-size: 0.875rem;
+            line-height: 1.55;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .advantage-col.neutral .advantage-list li { color: var(--gray-500); }
+        .advantage-col.premium .advantage-list li { color: rgba(255,255,255,0.65); }
+
+        .advantage-list li i {
+            font-size: 0.6rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .advantage-col.neutral .advantage-list li i { color: var(--gray-300); }
+        .advantage-col.premium .advantage-list li i { color: var(--gold); }
+
+        /* ========== PRINCIPLES GRID ========== */
+        .principles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 3rem;
+        }
+
+        .principle-row {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 0;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .principle-row:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+        .principle-row:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+
+        .principle-row:hover .principle-body {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .principle-num-col {
+            background: var(--gray-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .principle-body {
+            background: rgba(0,0,0,0.025);
+            padding: 1.5rem 2rem;
+            transition: background 0.25s ease;
+        }
+
+        .principle-body h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+            letter-spacing: -0.015em;
+        }
+
+        .principle-body p {
+            font-size: 0.83rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ========== CLOSING ========== */
+        .closing-section {
+            padding: 10rem 2rem;
+            background: var(--gray-900);
+            text-align: center;
+        }
+
+        .closing-inner { max-width: 720px; margin: 0 auto; }
+
+        .closing-pre {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .closing-narrative {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.75;
+            margin-bottom: 4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .closing-narrative strong { color: rgba(255,255,255,0.88); font-weight: 500; }
+
+        .closing-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.045em;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+
+        .closing-tagline {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+        }
+
+        /* ========== DIVIDER ========== */
+        .section-divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 1px;
+            background: var(--gray-100);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            background: var(--gray-900);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content { max-width: 1100px; margin: 0 auto; }
+
+        .footer-logo {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-note {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+            line-height: 1.6;
+        }
+
+        /* ========== MOBILE MENU ========== */
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 100%; height: 100vh;
+            background: rgba(251,251,253,0.97);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 999;
+            padding: 5rem 2rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .mobile-nav-links { list-style: none; }
+        .mobile-nav-links li { margin-bottom: 0.2rem; }
+
+        .mobile-nav-links a {
+            color: var(--gray-900);
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 600;
+            display: block;
+            padding: 0.6rem 0;
+            letter-spacing: -0.025em;
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-links a:hover { color: var(--gray-500); }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in { animation: fadeInUp 0.75s cubic-bezier(0.4, 0, 0.2, 1) both; }
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.22s; }
+        .animate-delay-3 { animation-delay: 0.34s; }
+        .animate-delay-4 { animation-delay: 0.46s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .nav-links, .nav-cta-btn { display: none; }
+            .mobile-toggle { display: block; }
+            .overview-grid { grid-template-columns: 1fr; }
+            .growth-grid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .platform-grid { grid-template-columns: 1fr; }
+            .advantage-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 4rem 1.25rem; }
+            .hero { padding: 7rem 1.25rem 4rem; }
+            .hero-meta { flex-direction: column; gap: 1.25rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .pillar-card { padding: 1.75rem; }
+            .week-card { padding: 1.75rem; }
+            .production-card { padding: 1.75rem; }
+            .dark-feature-card { padding: 2.25rem 1.75rem; }
+            .closing-section { padding: 7rem 1.25rem; }
+
+            .week-day-row {
+                grid-template-columns: 1fr;
+                gap: 0.4rem;
+            }
+
+            .week-day-format { text-align: left; }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 0.8rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            body { font-size: 16px; }
+            .table-card { overflow-x: auto; }
+            .data-table { min-width: 560px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-decoration">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-dot"></span>
+                Cander & Zanna
+            </a>
+            <ul class="nav-links">
+                <li><a href="#positioning">Positioning</a></li>
+                <li><a href="#blueprint">Blueprint</a></li>
+                <li><a href="#pillars">Pillars</a></li>
+                <li><a href="#calendar">Calendar</a></li>
+                <li><a href="#production">Production</a></li>
+                <li><a href="#growth">Growth</a></li>
+            </ul>
+            <a href="#pillars" class="nav-cta-btn">View Pillars</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#positioning">Brand Positioning</a></li>
+            <li><a href="#assessment">Assessment</a></li>
+            <li><a href="#blueprint">Blueprint</a></li>
+            <li><a href="#phase1">Phase 1</a></li>
+            <li><a href="#pillars">Content Pillars</a></li>
+            <li><a href="#calendar">Month 1 Calendar</a></li>
+            <li><a href="#production">Production Notes</a></li>
+            <li><a href="#growth">Growth Strategy</a></li>
+            <li><a href="#principles">Principles</a></li>
+        </ul>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-eyebrow animate-in">
+                <span class="dot"></span>
+                Content Strategy & Brand Roadmap · Nigeria
+            </div>
+            <h1 class="animate-in animate-delay-1">
+                From Zero<br>
+                <span class="brand-em">to</span> Undeniable
+            </h1>
+            <p class="hero-subtitle animate-in animate-delay-2">
+                A complete brand and content strategy for Cander & Zanna — built to establish cinematic authority in Nigerian luxury real estate before the first listing.
+            </p>
+            <div class="hero-buttons animate-in animate-delay-3">
+                <a href="#pillars" class="btn-dark">
+                    <i class="fas fa-arrow-down"></i>
+                    Explore the Strategy
+                </a>
+                <a href="#calendar" class="btn-glass">
+                    <i class="fas fa-calendar"></i>
+                    Month 1 Calendar
+                </a>
+            </div>
+            <div class="hero-meta animate-in animate-delay-4">
+                <div class="meta-item">
+                    <div class="meta-label">Content Pillars</div>
+                    <div class="meta-value">6 Verticals</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Monthly Output</div>
+                    <div class="meta-value">20–22 Pieces</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Posting Cadence</div>
+                    <div class="meta-value">4–5 / Week</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Timeline</div>
+                    <div class="meta-value">12-Month Roadmap</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BRAND POSITIONING ========== -->
+    <section id="positioning" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="section-container">
+            <div class="glass-card-flat reveal">
+                <div class="positioning-quote">
+                    <span class="positioning-quote-mark">&ldquo;</span>
+                    <p class="positioning-quote-text">
+                        Cander & Zanna is the future of luxury real estate in Nigeria — a brand built on <strong>cinematic vision</strong>, uncompromising standards, and the belief that property isn't just purchased, it's experienced. Before the first listing, <strong>the brand is the product.</strong> Before the first sale, <strong>the story is the currency.</strong>
+                    </p>
+                    <p class="positioning-quote-attr">— Brand Positioning Statement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== STRATEGIC ASSESSMENT ========== -->
+    <section id="assessment">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-chart-bar"></i> Strategic Reality</span>
+                <h2 class="section-title">An Honest<br>Assessment</h2>
+                <p class="section-subtitle">Before building the roadmap, we acknowledge the terrain — clearly and without pretense.</p>
+            </div>
+
+            <div class="overview-grid">
+                <div class="glass-card overview-item reveal reveal-delay-1">
+                    <div class="overview-icon"><i class="fas fa-check"></i></div>
+                    <h3>What We Have</h3>
+                    <p>A premium brand name. A CEO willing to be the face. Access to edifices. Event sponsorship history. A benchmark in Ryan Serhant. A commitment to cinematic quality.</p>
+                </div>
+                <div class="glass-card overview-item reveal reveal-delay-2">
+                    <div class="overview-icon"><i class="fas fa-clock"></i></div>
+                    <h3>What's Coming</h3>
+                    <p>Listed properties. Developer relationships. Documented deals. CEO content library. Social following. The infrastructure that follows the brand — not precedes it.</p>
+                </div>
+                <div class="glass-card overview-item reveal reveal-delay-3">
+                    <div class="overview-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>The Answer</h3>
+                    <p>You become the content. You become the media company that happens to sell real estate. Build the brand so loud, so premium, so undeniable that developers come to you.</p>
+                </div>
+            </div>
+
+            <!-- Assessment Table -->
+            <div style="margin-top: 4rem;">
+                <div class="section-header-centered">
+                    <span class="section-label"><i class="fas fa-table"></i> Terrain Mapping</span>
+                    <h3 style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--gray-900); margin-bottom: 0.5rem;">Where We Stand</h3>
+                </div>
+                <div class="glass-card-flat table-card reveal">
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Area</th>
+                                    <th>Current State</th>
+                                    <th>Strategy Response</th>
+                                    <th>Timeline</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Brand Identity</strong></td>
+                                    <td>Name with premium potential. No visual identity yet.</td>
+                                    <td>Cinematic logo reveal film. Brand guidelines locked Week 1.</td>
+                                    <td>Month 1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CEO Presence</strong></td>
+                                    <td>Willing to be the face. No content library.</td>
+                                    <td>"The Standard" series. Batch filming. 5-6 shoot days/month.</td>
+                                    <td>Month 1–3</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Property Access</strong></td>
+                                    <td>Some edifices. No listings.</td>
+                                    <td>"Walk With Me" in hotels, co-works, show apartments. City as property.</td>
+                                    <td>Month 1–4</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Developer Relations</strong></td>
+                                    <td>Event sponsorship history. No formal partnerships.</td>
+                                    <td>Unsolicited showcase films. Developer Spotlight series. Content as pitch.</td>
+                                    <td>Month 2–6</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Social Proof</strong></td>
+                                    <td>No testimonials. No portfolio. No closings.</td>
+                                    <td>Knowledge testimonials. Advisory framing. Data authority posts.</td>
+                                    <td>Month 1–3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== SERHANT BLUEPRINT ========== -->
+    <section id="blueprint">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-map"></i> The Serhant Blueprint</span>
+                <h2 class="section-title">Adapted<br>for Nigeria</h2>
+                <p class="section-subtitle">Ryan Serhant's playbook decoded and localized — the principles that turn content into currency.</p>
+            </div>
+
+            <div class="glass-card-flat table-card reveal">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Serhant Principle</th>
+                                <th>Cander & Zanna Adaptation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>"The brand is the product before the property is"</strong></td>
+                                <td>Build Cander & Zanna as a media brand FIRST. Content quality = perceived company quality.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CEO personal brand drives all inbound</strong></td>
+                                <td>Position the CEO as the most visible, most cinematic, most knowledgeable real estate voice in Nigeria.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Every property gets a cinematic film</strong></td>
+                                <td>When properties come, every single one gets a short film. For now — the city IS the property.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Volume creates omnipresence</strong></td>
+                                <td>Post consistently, across platforms, with premium quality at every touch point.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Education + entertainment</strong></td>
+                                <td>The CEO teaches, shares insights, and entertains. He becomes the real estate mentor Nigeria didn't know it needed.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aspirational lifestyle IS the marketing</strong></td>
+                                <td>Show the life. Show the spaces. People buy into the lifestyle before the listing.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Phase 1 Objective Block -->
+            <div style="margin-top: 4rem;" id="phase1">
+                <div class="dark-feature-card reveal">
+                    <div class="dark-feature-label">
+                        <i class="fas fa-circle" style="font-size: 0.4rem;"></i>
+                        Phase 1 · Months 1–3
+                    </div>
+                    <h2 class="dark-feature-title">The Foundation</h2>
+                    <p class="dark-feature-body">
+                        The first 90 days are NOT about selling properties. They're about building an airtight brand identity and CEO personal brand so magnetic that developers see the content and want to be associated — before a single listing exists.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2.5rem; position: relative;">
+                        <div style="padding: 1.25rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.06);">
+                            <div style="font-size: 0.62rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">Goal 1</div>
+                            <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.55;">Developers see content and want to be associated</div>
+                        </div>
+                        <div style="padding: 1.25rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.06);">
+                            <div style="font-size: 0.62rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">Goal 2</div>
+                            <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.55;">High-end clients trust the brand before they inquire</div>
+                        </div>
+                        <div style="padding: 1.25rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.06);">
+                            <div style="font-size: 0.62rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">Goal 3</div>
+                            <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.55;">Industry recognizes Cander & Zanna as a serious premium player</div>
+                        </div>
+                        <div style="padding: 1.25rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.06);">
+                            <div style="font-size: 0.62rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">Goal 4</div>
+                            <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.55;">Algorithm begins to favor and distribute the content</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== CONTENT PILLARS ========== -->
+    <section id="pillars">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-layer-group"></i> Content Pillars</span>
+                <h2 class="section-title">Six Pillars,<br>One Standard</h2>
+                <p class="section-subtitle">Each pillar serves a precise function — building the brand architecture that makes Cander & Zanna undeniable.</p>
+            </div>
+
+            <div class="pillar-grid">
+
+                <!-- PILLAR 1 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">01</div>
+                        <div class="pillar-header-text">
+                            <h3>Logo & Brand Identity</h3>
+                            <p class="pillar-tagline">First impression. The cinematic logo reveal film announces to the world that something premium has arrived.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">Duration</div>
+                            <div class="pillar-meta-item-value">15–20 seconds</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Formats</div>
+                            <div class="pillar-meta-item-value">1:1 Feed · 9:16 Reels/TikTok</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Sound Design</div>
+                            <div class="pillar-meta-item-value">Custom. Non-negotiable.</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">The Logo Reveal — Beat Sequence</div>
+                    <div class="beat-timeline">
+                        <div class="beat-row">
+                            <div class="beat-time">0–3s</div>
+                            <div class="beat-body">
+                                <h5>Silence & The First Stroke</h5>
+                                <p>Black screen. A single thin line begins to draw — precise, architectural, futuristic.</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">3–8s</div>
+                            <div class="beat-body">
+                                <h5>Logo Forms</h5>
+                                <p>Clean. Geometric. A deep bass tone hits as it completes — felt more than heard.</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">8–14s</div>
+                            <div class="beat-body">
+                                <h5>Match Cut Sequence</h5>
+                                <p>Rapid 0.3–0.5s cuts: glass facade, marble floor, brass handle, Rolls Royce hood, night projection, business card, hardhat, tablet. Logo constant. World changes.</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">14–18s</div>
+                            <div class="beat-body">
+                                <h5>The Resolve</h5>
+                                <p>Cuts stop. Silence. Logo centered on black. Tagline fades: "Built Different. By Design."</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">18–20s</div>
+                            <div class="beat-body">
+                                <h5>Final Bass Hit. Black.</h5>
+                                <p>This 3–5 second version becomes the permanent intro/outro bumper for all content.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-purpose">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>Strategic Purpose:</strong> Pinned to the top of every profile. The first thing anyone sees when they find Cander & Zanna. Sets a standard that makes every competitor's content look amateur by comparison.</div>
+                    </div>
+                </div>
+
+                <!-- PILLAR 2 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">02</div>
+                        <div class="pillar-header-text">
+                            <h3>CEO Positioning — "The Principal"</h3>
+                            <p class="pillar-tagline">The CEO becomes the most visible, most premium-positioned real estate figure in Nigerian digital media.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">The Standard Series</div>
+                            <div class="pillar-meta-item-value">45–90s Vertical · Cinematic</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Walk With Me</div>
+                            <div class="pillar-meta-item-value">60–120s · Gimbal · Signature</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Market Intel</div>
+                            <div class="pillar-meta-item-value">30–60s · Data-driven</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Behind the Brand</div>
+                            <div class="pillar-meta-item-value">30–60s · Cinematic BTS</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">CEO Persona Architecture</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment"><strong>Authority</strong> — Speaks with certainty. No filler words. No hedging. Declarative statements. Direct eye contact.</div>
+                        <div class="pillar-segment"><strong>Vision</strong> — Talks about the FUTURE of Nigerian real estate. Positions himself as someone who sees what others don't.</div>
+                        <div class="pillar-segment"><strong>Taste</strong> — Wardrobe, settings, aesthetic — curated. Not flashy. Refined. Think: Tom Ford, not Gucci.</div>
+                        <div class="pillar-segment"><strong>Knowledge</strong> — Deep understanding of markets, architecture, design, investment. A connoisseur of space.</div>
+                    </div>
+
+                    <div class="pillar-section-title">Month 1 "The Standard" Topics</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment"><strong>"The difference between a house and a home is intention."</strong> — CEO philosophy. What makes a space worth millions.</div>
+                        <div class="pillar-segment"><strong>"Nigeria's real estate market is about to change."</strong> — Market insight. Bold predictions. Macro positioning.</div>
+                        <div class="pillar-segment"><strong>"Most people buy property wrong."</strong> — Education. HNW approach vs. emotional buying. High engagement.</div>
+                        <div class="pillar-segment"><strong>"I've walked through buildings worth ₦5 billion."</strong> — Taste. Observation. Detail. The connoisseur content.</div>
+                    </div>
+
+                    <div class="series-block">
+                        <span class="series-block-tag">Signature Series</span>
+                        <h4>"Walk With Me" — The Most Important Series</h4>
+                        <p>The CEO walks through premium spaces — not as a salesman, but as a curator. He doesn't say "and here's the kitchen." He talks about the EXPERIENCE. The architecture. The light. The intention behind the design. We don't need our own listings — that's the genius.</p>
+                    </div>
+
+                    <div class="script-card">
+                        <div class="script-card-header">
+                            <div class="script-card-header-dot"></div>
+                            <span>Example Script — "The Standard" #3</span>
+                        </div>
+                        <div class="script-body">
+                            <div class="script-direction">[CEO at floor-to-ceiling windows. City behind him. Golden hour.]</div>
+                            <div class="script-line">"Most people buy property emotionally. They walk in, they see the kitchen, they imagine Christmas dinner, and they make a decision worth fifty million naira based on a feeling."</div>
+                            <div class="script-direction">[Cut to closer angle]</div>
+                            <div class="script-line">"The wealthy don't do that. They buy with a thesis. What's the area development plan for the next ten years? What's the rental yield? What's the exit strategy? They're not buying a home — they're buying an asset that happens to have a living room."</div>
+                            <div class="script-direction">[Cut back to CEO. Direct to camera.]</div>
+                            <div class="script-line">"If you're ready for that conversation — you know where to find us."</div>
+                            <div class="script-end">Logo. Sound. Black.</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-purpose" style="margin-top: 1.5rem;">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>Critical Rule:</strong> Never "Hey guys, welcome back to my channel." Open with the hook. No greetings. No pleasantries. First sentence hits HARD. Every frame is brand communication.</div>
+                    </div>
+                </div>
+
+                <!-- PILLAR 3 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">03</div>
+                        <div class="pillar-header-text">
+                            <h3>Cinematic Storytelling — "The City as Property"</h3>
+                            <p class="pillar-tagline">Until listings exist, the CITY is the property. Cinematic love letters to the cities where Cander & Zanna operates.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">Duration</div>
+                            <div class="pillar-meta-item-value">60–90 seconds</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Format</div>
+                            <div class="pillar-meta-item-value">Horizontal + Vertical</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Level</div>
+                            <div class="pillar-meta-item-value">Portfolio-grade filmmaking</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">"This Is [City]" — Required Shots</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment">Drone: Lagoon at sunrise. Skyline. Bridge. Construction sites from above.</div>
+                        <div class="pillar-segment">Ground: Street duality (danfos vs. luxury cars), lobby interiors, workers in slow motion.</div>
+                        <div class="pillar-segment">CEO: Rooftop silhouette. Walking through premium district. In a car, city passing.</div>
+                        <div class="pillar-segment">Night: Neon lights, headlights, city alive after dark. The pulse.</div>
+                    </div>
+
+                    <div class="script-card" style="margin-top: 1.25rem;">
+                        <div class="script-card-header">
+                            <div class="script-card-header-dot"></div>
+                            <span>Example Script — "This Is Lagos"</span>
+                        </div>
+                        <div class="script-body">
+                            <div class="script-direction">[Drone: Lagos lagoon at sunrise. Third Mainland Bridge.]</div>
+                            <div class="script-line">"They say Lagos is chaos. They're wrong."</div>
+                            <div class="script-direction">[Cut to: Eko Atlantic skyline. Glass towers catching sunlight.]</div>
+                            <div class="script-line">"Lagos is ambition in physical form. Every building is someone's bet on the future."</div>
+                            <div class="script-direction">[Cut to: The CEO on a rooftop. Suit. Wind. Skyline behind him.]</div>
+                            <div class="script-line">"That space — that gap between what Lagos IS and what Lagos COULD BE — that's where Cander & Zanna lives."</div>
+                            <div class="script-end">Logo. Sound. Black.</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-purpose" style="margin-top: 1.25rem;">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>Why This Works:</strong> Creates shareable, emotionally resonant content that transcends real estate. Positions C&Z as part of the city's story. Demonstrates production capability that makes developers say "I want THEM to film MY project."</div>
+                    </div>
+                </div>
+
+                <!-- PILLAR 4 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">04</div>
+                        <div class="pillar-header-text">
+                            <h3>Aspirational Lifestyle — "The Life"</h3>
+                            <p class="pillar-tagline">People don't buy a ₦500M property. They buy the version of themselves that lives in one.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">Morning In [Location]</div>
+                            <div class="pillar-meta-item-value">30s · Silent film style</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">The Details</div>
+                            <div class="pillar-meta-item-value">15–30s · Macro/ASMR</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">The Entertainer</div>
+                            <div class="pillar-meta-item-value">45–60s · Cinematic scene</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Design Breakdown</div>
+                            <div class="pillar-meta-item-value">45–60s · CEO narrated</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">Content Executions</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment"><strong>"Morning In Victoria Island"</strong> — Alarm. Curtains open. Coffee on marble. City through the window. No voiceover. Just music and desire. End: "This could be your morning."</div>
+                        <div class="pillar-segment"><strong>"The Details"</strong> — Macro shots: brass handles, marble grain, light on glass, fabric texture, pool edge meeting tile. ASMR-adjacent. Meditative. No words needed.</div>
+                        <div class="pillar-segment"><strong>"The Entertainer"</strong> — A dinner scene. Real people. Candlelight. Wine. The space is the silent star. Shot like a film, not an ad. Warm grade. Shallow DOF.</div>
+                        <div class="pillar-segment"><strong>"Design Breakdown"</strong> — "See this staircase? The curve follows a mathematical spiral. The architect wanted you to FEEL the height before you see it." Position C&Z as people who understand spaces at a level others don't.</div>
+                    </div>
+
+                    <div class="pillar-purpose">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>Strategic Purpose:</strong> Create desire before the conversation about price. When people can see themselves IN the life, they're already half sold. The lifestyle content is the most shareable — and the most viral.</div>
+                    </div>
+                </div>
+
+                <!-- PILLAR 5 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">05</div>
+                        <div class="pillar-header-text">
+                            <h3>Developer Magnetism — "The Showcase"</h3>
+                            <p class="pillar-tagline">The content itself IS the pitch deck. Every piece is a silent proposal to developers.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">Approach 1</div>
+                            <div class="pillar-meta-item-value">Unsolicited showcase films</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Approach 2</div>
+                            <div class="pillar-meta-item-value">Developer Spotlight series</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Approach 3</div>
+                            <div class="pillar-meta-item-value">Event presence reinvented</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">The Access Pitch — For Location Owners</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment" style="font-style: italic; border-left: 2px solid var(--gray-200); padding-left: 1.25rem; background: transparent;">
+                            "We're a luxury real estate media brand producing cinematic content. We'd like to feature your space in a short film — full credit, full tagging. We bring our own production crew. It takes 2 hours. Your space gets premium exposure to our growing audience of high-net-worth individuals."
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">Unsolicited Showcase Strategy</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment">Identify 2–3 premium new developments in Lagos/Abuja with architectural merit.</div>
+                        <div class="pillar-segment">Create cinematic films featuring their EXTERIOR architecture from public spaces.</div>
+                        <div class="pillar-segment">Tag the developers. Credit them. Celebrate their work genuinely.</div>
+                        <div class="pillar-segment">The subtext: "We made your building look like this without going inside. Imagine if we partnered."</div>
+                    </div>
+
+                    <div class="pillar-purpose">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>The Long Game:</strong> Tag the developer. Like their posts. Comment genuinely on their content. Every event is a content opportunity — send a videographer. Even in the audience, the CEO should be creating content from every interaction.</div>
+                    </div>
+                </div>
+
+                <!-- PILLAR 6 -->
+                <div class="glass-card pillar-card reveal">
+                    <div class="pillar-card-header">
+                        <div class="pillar-number">06</div>
+                        <div class="pillar-header-text">
+                            <h3>Social Proof Engineering</h3>
+                            <p class="pillar-tagline">No testimonials. No portfolio. No closings. The solution: CREATE credibility through strategic positioning.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-meta">
+                        <div>
+                            <div class="pillar-meta-item-label">Strategy A</div>
+                            <div class="pillar-meta-item-value">Knowledge Testimonial</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Strategy B</div>
+                            <div class="pillar-meta-item-value">Advisory Frame</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Strategy C</div>
+                            <div class="pillar-meta-item-value">Collaboration Credibility</div>
+                        </div>
+                        <div>
+                            <div class="pillar-meta-item-label">Strategy D</div>
+                            <div class="pillar-meta-item-value">Data Authority</div>
+                        </div>
+                    </div>
+
+                    <div class="pillar-section-title">Four Credibility Plays</div>
+                    <div class="pillar-segments">
+                        <div class="pillar-segment"><strong>Knowledge Testimonial</strong> — When people comment or DM with questions, document it. "This week, 47 people asked me about investing in Lekki." That IS social proof — people seek his opinion.</div>
+                        <div class="pillar-segment"><strong>Advisory Frame</strong> — You don't need to have SOLD a ₦500M property to have ADVISED someone. "Just wrapped an advisory session with a client looking at commercial property in V.I. Here's the framework..."</div>
+                        <div class="pillar-segment"><strong>Collaboration Credibility</strong> — Partner with adjacent luxury brands: interior designers, luxury car dealerships, architects. Cross-pollinate audiences and build credibility through association.</div>
+                        <div class="pillar-segment"><strong>Data Authority</strong> — Weekly/biweekly market insights. Real data. Real analysis. Property price movements. Development announcements. Position C&Z as a knowledge brand, not just a brokerage.</div>
+                    </div>
+
+                    <div class="pillar-purpose">
+                        <i class="fas fa-bullseye"></i>
+                        <div><strong>The Insight:</strong> Serhant was famous before his biggest deals. The brand is built on content, not closings. The closings come BECAUSE of the brand. Document the process, not just the result.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== MONTH 1 CALENDAR ========== -->
+    <section id="calendar">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-calendar-days"></i> Month 1 Calendar</span>
+                <h2 class="section-title">Four Weeks,<br>Four Themes</h2>
+                <p class="section-subtitle">20–22 pieces of content. Each week builds upon the last, creating unstoppable narrative momentum.</p>
+            </div>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="week1">Week 1</button>
+                <button class="tab-btn" data-tab="week2">Week 2</button>
+                <button class="tab-btn" data-tab="week3">Week 3</button>
+                <button class="tab-btn" data-tab="week4">Week 4</button>
+            </div>
+
+            <!-- WEEK 1 -->
+            <div class="tab-content active" id="week1">
+                <div class="glass-card week-card reveal">
+                    <div class="week-header">
+                        <span class="week-badge"><i class="fas fa-circle" style="font-size: 0.3rem;"></i> Week 1</span>
+                        <h3>The Arrival</h3>
+                    </div>
+                    <p class="week-theme">Announce the brand. Introduce the CEO. Set the visual standard so high that everything else in Nigerian real estate content looks amateur by comparison.</p>
+
+                    <div class="week-day-grid">
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Monday</div>
+                                <div class="week-day-pillar">Brand Identity</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>Logo Reveal Film</strong>
+                                The 15–20 second cinematic logo introduction. Match cuts. Sound design. The first impression. Posted simultaneously across all platforms.
+                            </div>
+                            <div class="week-day-format">15–20s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Tuesday</div>
+                                <div class="week-day-pillar">CEO Positioning</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Standard" #1</strong>
+                                "The difference between a house and a home is intention." CEO's first appearance. Cinematic. Commanding.
+                            </div>
+                            <div class="week-day-format">60s · IG · TikTok · YT</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Thursday</div>
+                                <div class="week-day-pillar">Storytelling</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"This Is Lagos" — City Film</strong>
+                                60–90 second cinematic love letter to Lagos. Drone, timelapse, architecture, energy. CEO voiceover.
+                            </div>
+                            <div class="week-day-format">75s · IG · YT · X</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Friday</div>
+                                <div class="week-day-pillar">Lifestyle</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Details" #1</strong>
+                                Macro/close-up shots of luxury architectural details from accessible edifices. 20–30 seconds. Music only. Mesmerizing.
+                            </div>
+                            <div class="week-day-format">25s · IG · TikTok</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Saturday</div>
+                                <div class="week-day-pillar">Market Intel</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Market Intel" #1</strong>
+                                "Lekki Phase 1 vs Ikoyi — Where should you put ₦200M right now?" Educational. Data-driven. Generates debate.
+                            </div>
+                            <div class="week-day-format">60s · All Platforms</div>
+                        </div>
+                    </div>
+
+                    <div class="week-extra">
+                        <i class="fas fa-images"></i>
+                        <div><strong>Carousel:</strong> "Introducing Cander & Zanna" — 5 slides. Logo → "Luxury Real Estate. Redefined." → Architectural image → CEO cinematic portrait → "Lagos. Abuja. Beyond." Designed for saves and shares.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="tab-content" id="week2">
+                <div class="glass-card week-card reveal">
+                    <div class="week-header">
+                        <span class="week-badge"><i class="fas fa-circle" style="font-size: 0.3rem;"></i> Week 2</span>
+                        <h3>The Vision</h3>
+                    </div>
+                    <p class="week-theme">Deepen the CEO's presence. Show the eye, the taste, the knowledge. Launch the signature "Walk With Me" series.</p>
+
+                    <div class="week-day-grid">
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Monday</div>
+                                <div class="week-day-pillar">CEO · Signature</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Walk With Me" #1</strong>
+                                The CEO walks through a luxury hotel or premium space. Cinematic tour. Gimbal movement. He talks about what he OBSERVES — design decisions others miss.
+                            </div>
+                            <div class="week-day-format">90s · IG · YT · TikTok</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Wednesday</div>
+                                <div class="week-day-pillar">CEO Positioning</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Standard" #2</strong>
+                                "Most people buy property wrong. Here's what the wealthy do differently." Education + authority. Provocative open.
+                            </div>
+                            <div class="week-day-format">75s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Thursday</div>
+                                <div class="week-day-pillar">Lifestyle</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Morning in Victoria Island"</strong>
+                                30 seconds. Silent film. Coffee on marble. City through windows. Pure atmosphere. End: "This could be your morning."
+                            </div>
+                            <div class="week-day-format">30s · IG · TikTok</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Friday</div>
+                                <div class="week-day-pillar">Developer</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>Unsolicited Showcase #1</strong>
+                                Cinematic exterior film of a notable new development. Beautiful drone + ground footage. Tag the developer. Celebrate the architecture.
+                            </div>
+                            <div class="week-day-format">75s · IG · YT · X</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Saturday</div>
+                                <div class="week-day-pillar">BTS</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Behind the Brand" #1</strong>
+                                BTS of the CEO at work. Reviewing plans. Taking a call. Walking into a meeting. Cinematic but "candid."
+                            </div>
+                            <div class="week-day-format">45s · IG · TikTok</div>
+                        </div>
+                    </div>
+
+                    <div class="week-extra">
+                        <i class="fas fa-images"></i>
+                        <div><strong>Carousel:</strong> "3 Documents You MUST Verify Before Buying Land in Lagos" — Educational. Premium typography. CTA: "Save this. Share with someone buying property."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="tab-content" id="week3">
+                <div class="glass-card week-card reveal">
+                    <div class="week-header">
+                        <span class="week-badge"><i class="fas fa-circle" style="font-size: 0.3rem;"></i> Week 3</span>
+                        <h3>The Depth</h3>
+                    </div>
+                    <p class="week-theme">Go deeper. More education. More storytelling. Build the content library that creates true omnipresence.</p>
+
+                    <div class="week-day-grid">
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Monday</div>
+                                <div class="week-day-pillar">CEO Positioning</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Standard" #3</strong>
+                                "I've walked through buildings worth ₦5 billion. Here's what I noticed." The CEO as connoisseur. Taste. Observation. Detail.
+                            </div>
+                            <div class="week-day-format">75s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Tuesday</div>
+                                <div class="week-day-pillar">Storytelling</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Details" #2</strong>
+                                New location. New textures. Marble, brass, glass, concrete, leather. 20–30 seconds of pure visual luxury.
+                            </div>
+                            <div class="week-day-format">25s · IG · TikTok</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Thursday</div>
+                                <div class="week-day-pillar">CEO · Signature</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Walk With Me" #2</strong>
+                                More intimate. CEO interacting with the space — touching surfaces, examining fixtures. Camera pushes in slowly as he speaks.
+                            </div>
+                            <div class="week-day-format">90s · IG · YT · TikTok</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Friday</div>
+                                <div class="week-day-pillar">Market Intel</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Market Intel" #2</strong>
+                                "Why Abuja's real estate market is about to explode." Data + insight + graphics that look like Bloomberg, not Excel.
+                            </div>
+                            <div class="week-day-format">60s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Saturday</div>
+                                <div class="week-day-pillar">Lifestyle</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Entertainer"</strong>
+                                Cinematic dinner scene. Beautiful people. Candlelight. Wine. The space is the silent star. Shot like a film scene, not a commercial.
+                            </div>
+                            <div class="week-day-format">60s · IG · YT</div>
+                        </div>
+                    </div>
+
+                    <div class="week-extra">
+                        <i class="fas fa-images"></i>
+                        <div><strong>Carousel:</strong> "How to Spot a Fake Developer in 5 Minutes" — 7 slides. Practical. Shareable. Positions C&Z as protectors of client interest.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="tab-content" id="week4">
+                <div class="glass-card week-card reveal">
+                    <div class="week-header">
+                        <span class="week-badge"><i class="fas fa-circle" style="font-size: 0.3rem;"></i> Week 4</span>
+                        <h3>The Statement</h3>
+                    </div>
+                    <p class="week-theme">Close the month strong. The CEO's most powerful content. Plant the flag. Close with the best "Walk With Me" of the month.</p>
+
+                    <div class="week-day-grid">
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Monday</div>
+                                <div class="week-day-pillar">CEO Positioning</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"The Standard" #4</strong>
+                                "Nigeria's real estate market is about to change. Here's why." The CEO at his most visionary. Bold predictions. Rooftop. Skyline. Wind.
+                            </div>
+                            <div class="week-day-format">90s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Tuesday</div>
+                                <div class="week-day-pillar">Storytelling</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"This Is Abuja" — City Film</strong>
+                                Power. Order. Space. Different energy from Lagos. Wide boulevards, governmental grandeur, intentional city aesthetic. CEO voiceover.
+                            </div>
+                            <div class="week-day-format">75s · IG · YT · X</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Wednesday</div>
+                                <div class="week-day-pillar">CEO · Signature</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Walk With Me" #3 — The Showstopper</strong>
+                                The most visually stunning space of the month. All cinematic stops pulled. The piece that makes developers call.
+                            </div>
+                            <div class="week-day-format">120s · All Platforms</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Thursday</div>
+                                <div class="week-day-pillar">Developer</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>"Developer Spotlight" #1</strong>
+                                Profile a notable Nigerian developer and their work. Genuine appreciation. Relationship building in content form.
+                            </div>
+                            <div class="week-day-format">45s carousel · IG · LinkedIn</div>
+                        </div>
+
+                        <div class="week-day-row">
+                            <div class="week-day-label">
+                                <div class="week-day-name">Saturday</div>
+                                <div class="week-day-pillar">Brand Highlight</div>
+                            </div>
+                            <div class="week-day-content">
+                                <strong>Monthly Highlight Reel</strong>
+                                60 seconds. The best shots from the entire month recut into a cinematic sizzle reel. New music. New energy. The brand's calling card.
+                            </div>
+                            <div class="week-day-format">60s · All Platforms</div>
+                        </div>
+                    </div>
+
+                    <div class="week-extra">
+                        <i class="fas fa-images"></i>
+                        <div><strong>Carousel:</strong> "The Cander & Zanna Standard" — 5 slides. Architecture, Location, Investment Potential, Lifestyle Integration. "If it doesn't meet the standard, it doesn't carry our name."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Table -->
+            <div style="margin-top: 4rem;">
+                <div class="section-header-centered">
+                    <span class="section-label"><i class="fas fa-table-list"></i> Summary</span>
+                    <h3 style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--gray-900);">Month 1 at a Glance</h3>
+                </div>
+                <div class="glass-card-flat table-card reveal">
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Week</th>
+                                    <th>Theme</th>
+                                    <th>Hero Content</th>
+                                    <th>Engagement Play</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Week 1</strong></td>
+                                    <td>The Arrival</td>
+                                    <td>Logo Reveal Film + "This Is Lagos" City Film</td>
+                                    <td>"Introducing C&Z" carousel</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Week 2</strong></td>
+                                    <td>The Vision</td>
+                                    <td>"Walk With Me" #1 + Unsolicited Showcase #1</td>
+                                    <td>"3 Documents" carousel</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Week 3</strong></td>
+                                    <td>The Depth</td>
+                                    <td>"Walk With Me" #2 + "The Entertainer"</td>
+                                    <td>"Spot a Fake Developer" carousel</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Week 4</strong></td>
+                                    <td>The Statement</td>
+                                    <td><strong>"Walk With Me" #3 (Showstopper) + "This Is Abuja"</strong></td>
+                                    <td>"The C&Z Standard" carousel</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== PRODUCTION NOTES ========== -->
+    <section id="production">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-camera"></i> Production Notes</span>
+                <h2 class="section-title">Week 1<br>Shot by Shot</h2>
+                <p class="section-subtitle">Precise direction for every shoot day. Every frame is brand communication — no compromises.</p>
+            </div>
+
+            <!-- Monday -->
+            <div class="glass-card production-card reveal">
+                <div class="production-header">
+                    <span class="production-day-badge"><i class="fas fa-calendar-day"></i> Monday</span>
+                    <span class="production-pillar-badge">Logo Reveal Film</span>
+                </div>
+                <h3>The First Impression — Match Cut Shot List</h3>
+
+                <div class="production-section">
+                    <div class="production-section-title">8 Required Match Cut Locations</div>
+                    <div class="production-list">
+                        <div class="production-list-item"><div class="production-list-num">1</div><div>Glass building exterior — logo composited on facade (shoot building, add logo in post with tracking)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">2</div><div>Marble floor — logo printed/projected or composited with motion tracking</div></div>
+                        <div class="production-list-item"><div class="production-list-num">3</div><div>Brass/gold door handle — extreme close-up with logo reflection composited</div></div>
+                        <div class="production-list-item"><div class="production-list-num">4</div><div>Luxury car hood — logo reflected in paint finish (composited)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">5</div><div>Night building — logo projected on exterior (practical projection or composited)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">6</div><div>Business card — REAL printed card placed on dark mahogany surface (practical shot)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">7</div><div>Tablet/screen — logo on floor plan interface (screen replacement in post)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">8</div><div>Construction hardhat — logo printed directly on hardhat (practical)</div></div>
+                    </div>
+                </div>
+
+                <div class="production-section">
+                    <div class="production-section-title">Post-Production Requirements</div>
+                    <div class="production-section-body">
+                        <p>Color grade: Deep blacks, clean whites, desaturated premium look. Fincher-level control. No blown highlights.</p>
+                        <p>Match cut timing: Every cut synchronized to the sound design beat. Each cut lands on a rhythmic pulse. 0.3–0.5 second intervals.</p>
+                        <p>Motion: Subtle camera movement on EVERY shot. Nothing is static. Handheld drift or slow dolly push on each surface.</p>
+                        <p>Export: 1:1 (feed), 9:16 (Reels/TikTok/Shorts), 16:9 (YouTube/website).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tuesday -->
+            <div class="glass-card production-card reveal">
+                <div class="production-header">
+                    <span class="production-day-badge"><i class="fas fa-calendar-day"></i> Tuesday</span>
+                    <span class="production-pillar-badge">CEO First Appearance</span>
+                </div>
+                <h3>"The Standard" #1 — Technical Setup & Edit Blueprint</h3>
+
+                <div class="production-section">
+                    <div class="production-section-title">Camera Configuration</div>
+                    <div class="production-section-body">
+                        <p><strong>A-Camera:</strong> Medium close-up (chest up). 85mm or 70mm equivalent. f/1.8–2.8. Background beautifully defocused. This is the primary angle.</p>
+                        <p><strong>B-Camera:</strong> Wide shot showing full space with CEO in context. 35mm. f/4. Used once for visual variety.</p>
+                        <p><strong>Gimbal B-roll:</strong> Separate handheld gimbal capturing space details. Slow, deliberate movements through the room.</p>
+                    </div>
+                </div>
+
+                <div class="production-section">
+                    <div class="production-section-title">Lighting & Location</div>
+                    <div class="production-section-body">
+                        <p><strong>Location priority:</strong> Space with floor-to-ceiling windows and city view. Hotel suite, penthouse, or premium office. Background must say "this person operates at altitude."</p>
+                        <p><strong>Primary light:</strong> Large window as key light. Position CEO at 45° to window for natural sculpting.</p>
+                        <p><strong>Fill:</strong> Bounce board or white foam core on shadow side. Keep it natural — no artificial feel.</p>
+                    </div>
+                </div>
+
+                <div class="production-section">
+                    <div class="production-section-title">Edit Structure — 45 Seconds</div>
+                    <div class="beat-timeline">
+                        <div class="beat-row">
+                            <div class="beat-time">0–3s</div>
+                            <div class="beat-body">
+                                <h5>HOOK — No Greeting</h5>
+                                <p>CEO's voice begins IMMEDIATELY over B-roll. First sentence hits hard: "Most properties in Nigeria aren't built to be lived in."</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">3–25s</div>
+                            <div class="beat-body">
+                                <h5>A-Camera + B-roll Intercutting</h5>
+                                <p>CEO talking. Cut to B-roll on key visual beats. B-Camera wide shot used once for variety.</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">25–40s</div>
+                            <div class="beat-body">
+                                <h5>Anchor Moment</h5>
+                                <p>CEO delivers the C&Z philosophy. Direct to camera. Close-up. Unwavering eye contact. Let the words land.</p>
+                            </div>
+                        </div>
+                        <div class="beat-row">
+                            <div class="beat-time">40–45s</div>
+                            <div class="beat-body">
+                                <h5>Logo Bumper</h5>
+                                <p>B-roll transition to the 3–5 second logo bumper. Bass hit. Black. Done.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thursday -->
+            <div class="glass-card production-card reveal">
+                <div class="production-header">
+                    <span class="production-day-badge"><i class="fas fa-calendar-day"></i> Thursday</span>
+                    <span class="production-pillar-badge">City Film</span>
+                </div>
+                <h3>"This Is Lagos" — 1–2 Dedicated Shoot Days</h3>
+
+                <div class="production-section">
+                    <div class="production-section-title">Required Shot List — 12 Shots Minimum</div>
+                    <div class="production-list">
+                        <div class="production-list-item"><div class="production-list-num">D</div><div>Lagos lagoon at sunrise — wide, establishing (drone)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">D</div><div>Third Mainland Bridge — traffic timelapse (drone)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">D</div><div>Eko Atlantic / Victoria Island skyline (drone)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">D</div><div>Construction site from above — cranes, activity (drone)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">G</div><div>Street scene: danfos contrasted with luxury cars — the duality of Lagos</div></div>
+                        <div class="production-list-item"><div class="production-list-num">G</div><div>Luxury building lobby — marble, glass, emptiness</div></div>
+                        <div class="production-list-item"><div class="production-list-num">G</div><div>Construction workers at work — slow motion (120fps)</div></div>
+                        <div class="production-list-item"><div class="production-list-num">G</div><div>Night: Neon lights, headlights, city alive after dark</div></div>
+                        <div class="production-list-item"><div class="production-list-num">C</div><div>CEO on rooftop — back to camera, silhouette against skyline</div></div>
+                        <div class="production-list-item"><div class="production-list-num">C</div><div>CEO walking through premium neighborhood — gimbal tracking shot</div></div>
+                        <div class="production-list-item"><div class="production-list-num">C</div><div>CEO in car — city passing by, shot from outside with reflections</div></div>
+                    </div>
+                    <p style="font-size: 0.72rem; color: var(--gray-400); margin-top: 0.5rem;">D = Drone · G = Ground · C = CEO</p>
+                </div>
+
+                <div class="production-section">
+                    <div class="production-section-title">Edit Pacing & Music</div>
+                    <div class="production-section-body">
+                        <p><strong>Structure:</strong> Start slow (sunrise, calm) → Build (activity, construction, energy) → Peak (skyline, movement, ambition) → Resolve (CEO, brand, purpose).</p>
+                        <p><strong>Music:</strong> Orchestral + subtle Afro-electronic fusion. Feels like Lagos but elevated. NOT Afrobeats — cinematic.</p>
+                        <p><strong>Color grade:</strong> Warm gold tones. Rich midtones. The city should look like it deserves to be on a global stage.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== VISUAL IDENTITY ========== -->
+    <section>
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-palette"></i> Visual Identity</span>
+                <h2 class="section-title">Brand Guidelines<br>for Content</h2>
+                <p class="section-subtitle">Every piece must look like it came from the same world. Consistency is the entire moat.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem;" class="reveal">
+                <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                    <div style="height: 80px; background: #000000; border-radius: var(--radius-md); margin-bottom: 1rem;"></div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-900); margin-bottom: 2px;">Black</div>
+                    <div style="font-size: 0.72rem; color: var(--gray-400); font-family: monospace;">#000000</div>
+                    <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 6px;">Dominance. Authority.</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                    <div style="height: 80px; background: #F5F0EB; border-radius: var(--radius-md); margin-bottom: 1rem; border: 1px solid var(--gray-200);"></div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-900); margin-bottom: 2px;">Cream</div>
+                    <div style="font-size: 0.72rem; color: var(--gray-400); font-family: monospace;">#F5F0EB</div>
+                    <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 6px;">Warmth. Sophistication.</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                    <div style="height: 80px; background: #C4A265; border-radius: var(--radius-md); margin-bottom: 1rem;"></div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-900); margin-bottom: 2px;">Muted Gold</div>
+                    <div style="font-size: 0.72rem; color: var(--gray-400); font-family: monospace;">#C4A265</div>
+                    <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 6px;">Luxury without gaudiness.</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                    <div style="height: 80px; background: #FFFFFF; border-radius: var(--radius-md); margin-bottom: 1rem; border: 1px solid var(--gray-200);"></div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-900); margin-bottom: 2px;">White</div>
+                    <div style="font-size: 0.72rem; color: var(--gray-400); font-family: monospace;">#FFFFFF</div>
+                    <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 6px;">Clarity. Contrast.</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem;" class="reveal">
+                <div class="glass-card-flat" style="padding: 2rem;">
+                    <div style="font-size: 0.65rem; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem;">Typography</div>
+                    <div style="margin-bottom: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Headlines</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">Clean modern serif — Playfair Display, Cormorant Garamond</div>
+                    </div>
+                    <div style="margin-bottom: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Body</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">Geometric sans-serif — Montserrat, Futura, Proxima Nova</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Rule</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">Never more than 2 typefaces in any single piece of content</div>
+                    </div>
+                </div>
+                <div class="glass-card-flat" style="padding: 2rem;">
+                    <div style="font-size: 0.65rem; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem;">Video Signature</div>
+                    <div style="margin-bottom: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Color Grade</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">Slightly desaturated. Rich blacks. Warm midtones. Never oversaturated.</div>
+                    </div>
+                    <div style="margin-bottom: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Aspect Ratio Signature</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">2.35:1 letterbox bars on ALL vertical content — the C&Z identifier</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.7rem; color: var(--gray-400); margin-bottom: 3px;">Reference</div>
+                        <div style="font-size: 0.88rem; color: var(--gray-900); font-weight: 500;">SERHANT. content · Apple product films · Architectural Digest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== GROWTH STRATEGY ========== -->
+    <section id="growth">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-arrow-trend-up"></i> Growth Strategy</span>
+                <h2 class="section-title">From Zero<br>to Authority</h2>
+                <p class="section-subtitle">Three phases over 12 months. Each phase compounds the last — creating the flywheel that makes Cander & Zanna undeniable.</p>
+            </div>
+
+            <div class="growth-grid reveal">
+                <div class="glass-card" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 2.25rem 2rem;">
+                        <span class="growth-phase-number">Phase 1</span>
+                        <h3 class="growth-phase-title">Foundation</h3>
+                        <span class="growth-phase-duration">Months 1–3</span>
+                        <ul class="growth-list">
+                            <li>Establish visual identity and content library</li>
+                            <li>Build CEO personal brand and camera confidence</li>
+                            <li>Consistent cross-platform posting rhythm</li>
+                            <li>First developer notices the content</li>
+                            <li>Target: 3K–8K IG, 5K–15K TikTok</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 2.25rem 2rem;">
+                        <span class="growth-phase-number">Phase 2</span>
+                        <h3 class="growth-phase-title">Traction</h3>
+                        <span class="growth-phase-duration">Months 4–6</span>
+                        <ul class="growth-list">
+                            <li>First developer meeting sourced through content</li>
+                            <li>"Client Conversations" series launches</li>
+                            <li>Long-form YouTube and collaborations begin</li>
+                            <li>CEO receives speaking/podcast invitations</li>
+                            <li>Content portfolio is the pitch deck</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="growth-phase-card-dark reveal">
+                    <span class="growth-phase-number">Phase 3</span>
+                    <h3 class="growth-phase-title">Authority</h3>
+                    <span class="growth-phase-duration" style="color: rgba(255,255,255,0.4);">Months 7–12</span>
+                    <ul class="growth-list">
+                        <li style="color: rgba(255,255,255,0.55);">Property films for actual listings</li>
+                        <li style="color: rgba(255,255,255,0.55);">"SOLD" series documenting journeys</li>
+                        <li style="color: rgba(255,255,255,0.55);">Developer partnerships and co-branded content</li>
+                        <li style="color: rgba(255,255,255,0.55);">Developers compete for partnership</li>
+                        <li style="color: rgba(255,255,255,0.55);">The brand IS the authority</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Platform Strategy -->
+            <div style="margin-top: 5rem;">
+                <div class="section-header-centered">
+                    <span class="section-label"><i class="fas fa-share-nodes"></i> Platform Strategy</span>
+                    <h3 style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--gray-900); margin-bottom: 0.5rem;">Platform-Specific Approach</h3>
+                </div>
+
+                <div class="platform-grid">
+                    <div class="glass-card platform-card reveal">
+                        <h3>Instagram</h3>
+                        <span class="platform-role">Primary Platform</span>
+                        <table class="platform-mini-table">
+                            <thead><tr><th>Type</th><th>Frequency</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>Reels</td><td>4–5/week</td><td>60–90s. Letterbox aesthetic. Strong hooks.</td></tr>
+                                <tr><td>Carousels</td><td>1/week</td><td>Educational. Designed for saves.</td></tr>
+                                <tr><td>Stories</td><td>Daily</td><td>BTS, polls, day-in-life.</td></tr>
+                                <tr><td>Feed Posts</td><td>1–2/month</td><td>Hero images. Portfolio-quality.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="glass-card platform-card reveal reveal-delay-1">
+                        <h3>TikTok</h3>
+                        <span class="platform-role">Growth Engine</span>
+                        <table class="platform-mini-table">
+                            <thead><tr><th>Type</th><th>Frequency</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>Vertical Video</td><td>4–5/week</td><td>Same as IG, TikTok-native captions.</td></tr>
+                                <tr><td>TikTok-First</td><td>1/week</td><td>More direct, faster pacing.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="glass-card platform-card reveal reveal-delay-2">
+                        <h3>LinkedIn</h3>
+                        <span class="platform-role">Developer Magnet (CEO Personal)</span>
+                        <table class="platform-mini-table">
+                            <thead><tr><th>Type</th><th>Frequency</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>Video Posts</td><td>2/week</td><td>Professional reframe of IG content.</td></tr>
+                                <tr><td>Written Posts</td><td>1–2/week</td><td>Market analysis, industry commentary.</td></tr>
+                                <tr><td>Engagement</td><td>Daily</td><td>Comment on developer posts.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="glass-card platform-card reveal reveal-delay-3">
+                        <h3>Twitter/X</h3>
+                        <span class="platform-role">Commentary & Community</span>
+                        <table class="platform-mini-table">
+                            <thead><tr><th>Type</th><th>Frequency</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>Video</td><td>2–3/week</td><td>Best-performing Reels reposted.</td></tr>
+                                <tr><td>Threads</td><td>1/week</td><td>Deep dives that go viral.</td></tr>
+                                <tr><td>Commentary</td><td>Daily</td><td>Hot takes on RE news.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Grid -->
+            <div style="margin-top: 5rem;">
+                <div class="section-header-centered">
+                    <span class="section-label"><i class="fas fa-chart-line"></i> Month 1 KPIs</span>
+                    <h3 style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--gray-900); margin-bottom: 0.5rem;">What We're Measuring</h3>
+                </div>
+
+                <div class="kpi-grid reveal">
+                    <div class="glass-card kpi-card">
+                        <div class="kpi-value">20–22</div>
+                        <div class="kpi-label">Content Published</div>
+                        <div class="kpi-note">Consistency establishes the brand</div>
+                    </div>
+                    <div class="glass-card kpi-card">
+                        <div class="kpi-value">1K–5K</div>
+                        <div class="kpi-label">Avg. Reel Views</div>
+                        <div class="kpi-note">Early baseline — quality compounds</div>
+                    </div>
+                    <div class="glass-card kpi-card">
+                        <div class="kpi-value">10–50+</div>
+                        <div class="kpi-label">Saves Per Post</div>
+                        <div class="kpi-note">Saves = real, lasting value</div>
+                    </div>
+                    <div class="glass-card kpi-card">
+                        <div class="kpi-value">1–3</div>
+                        <div class="kpi-label">Developer Interactions</div>
+                        <div class="kpi-note">The most valuable metric of all</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12-Month Timeline -->
+            <div style="margin-top: 5rem;">
+                <div class="section-header-centered">
+                    <span class="section-label"><i class="fas fa-road"></i> 12-Month Roadmap</span>
+                    <h3 style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--gray-900); margin-bottom: 0.5rem;">The Trajectory</h3>
+                </div>
+
+                <div class="glass-card-flat reveal" style="padding: 2rem;">
+                    <div class="timeline-list">
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 1</span>
+                                <span class="timeline-phase">Foundation</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>Brand Launched. Visual Identity Locked.</h4>
+                                <p>CEO on camera. First 20+ pieces published. First impressions set. The standard established.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 2</span>
+                                <span class="timeline-phase">Foundation</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>Content Rhythm Established.</h4>
+                                <p>First viral piece expected. CEO's delivery sharpens. First developer notices.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 3</span>
+                                <span class="timeline-phase">Foundation</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>Substantial Content Library.</h4>
+                                <p>CEO recognizable in circles. First "Walk With Me" inside a real development. First event content captured on film.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 4</span>
+                                <span class="timeline-phase">Traction</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>First Developer Meeting From Content.</h4>
+                                <p>First property access for cinematic tour. Luxury brand collaborations begin.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 5–6</span>
+                                <span class="timeline-phase">Traction</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>Portfolio is Undeniable.</h4>
+                                <p>First listing potential. First cinematic property film. CEO receives speaking invitations. Developers proactively reaching out.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="timeline-month">Month 7–12</span>
+                                <span class="timeline-phase">Authority</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h4>Cander & Zanna IS the Benchmark.</h4>
+                                <p>Multiple listings. Property films for each. "SOLD" series. The CEO recognized at events without introduction. Developers compete for partnership.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== COMPETITIVE ADVANTAGE ========== -->
+    <section>
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-shield"></i> The Gap</span>
+                <h2 class="section-title">The Advantage<br>Through Content</h2>
+                <p class="section-subtitle">The gap between what exists and what Cander & Zanna will create. That gap is everything.</p>
+            </div>
+
+            <div class="advantage-grid reveal">
+                <div class="glass-card advantage-col neutral">
+                    <h3>Most Nigerian RE Companies Post</h3>
+                    <ul class="advantage-list">
+                        <li><i class="fas fa-times"></i>Blurry phone photos of properties</li>
+                        <li><i class="fas fa-times"></i>Flyers with 15 fonts and gold borders</li>
+                        <li><i class="fas fa-times"></i>"DM for price" with no context</li>
+                        <li><i class="fas fa-times"></i>Zero personal brand presence</li>
+                        <li><i class="fas fa-times"></i>Inconsistent, low-quality content</li>
+                        <li><i class="fas fa-times"></i>No educational value. Just listings.</li>
+                    </ul>
+                </div>
+                <div class="glass-card advantage-col premium">
+                    <h3>Cander & Zanna Will Post</h3>
+                    <ul class="advantage-list">
+                        <li><i class="fas fa-arrow-right"></i>Cinema-quality films. Every time.</li>
+                        <li><i class="fas fa-arrow-right"></i>A CEO who speaks with global authority</li>
+                        <li><i class="fas fa-arrow-right"></i>Education that makes people smarter</li>
+                        <li><i class="fas fa-arrow-right"></i>Aspirational lifestyle that creates desire</li>
+                        <li><i class="fas fa-arrow-right"></i>Production that makes people ask "Is this Nigerian?"</li>
+                        <li><i class="fas fa-arrow-right"></i>A brand that people follow before they buy.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== STRATEGIC PRINCIPLES ========== -->
+    <section id="principles">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <span class="section-label"><i class="fas fa-code"></i> The Code</span>
+                <h2 class="section-title">Seven<br>Non-Negotiables</h2>
+                <p class="section-subtitle">The principles that govern every decision, every frame, every interaction.</p>
+            </div>
+
+            <div class="principles-list reveal">
+                <div class="principle-row">
+                    <div class="principle-num-col">1</div>
+                    <div class="principle-body">
+                        <h4>Quality is the strategy.</h4>
+                        <p>Every frame that goes out with the Cander & Zanna name must be premium. No exceptions. No "we'll just post this quickly." If it's not cinematic, it doesn't exist.</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">2</div>
+                    <div class="principle-body">
+                        <h4>The CEO is the brand until the brand is bigger.</h4>
+                        <p>His face, his voice, his style IS Cander & Zanna. Invest in his comfort on camera, his wardrobe, his delivery. This is the highest-ROI investment in the company.</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">3</div>
+                    <div class="principle-body">
+                        <h4>Patience is a competitive advantage.</h4>
+                        <p>The right 500 followers — developers, HNW individuals, industry players — are worth more than 50,000 wrong ones. Build for the RIGHT audience, not the biggest number.</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">4</div>
+                    <div class="principle-body">
+                        <h4>The content IS the pitch deck.</h4>
+                        <p>When approaching developers, the content library speaks louder than any presentation. "Here's what we do. Imagine what we'd do for YOUR property."</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">5</div>
+                    <div class="principle-body">
+                        <h4>Consistency compounds.</h4>
+                        <p>The algorithm rewards regular posting. The audience rewards reliability. The industry rewards persistence. Show up every week. EVERY week. No gaps.</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">6</div>
+                    <div class="principle-body">
+                        <h4>Don't wait for listings to become an authority.</h4>
+                        <p>Serhant was famous before his biggest deals. The brand is built on content, not closings. The closings come BECAUSE of the brand. Reverse the sequence.</p>
+                    </div>
+                </div>
+                <div class="principle-row">
+                    <div class="principle-num-col">7</div>
+                    <div class="principle-body">
+                        <h4>Never compromise the cinematic standard.</h4>
+                        <p>The moment Cander & Zanna posts something that looks like everyone else, the differentiation dies. Production quality isn't a luxury — it's the entire moat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CLOSING ========== -->
+    <section class="closing-section">
+        <div class="closing-inner">
+            <p class="closing-pre reveal">The Vision · 12 Months From Now</p>
+            <p class="closing-narrative reveal">
+                A developer in Lagos completes a ₦10 billion residential tower. They need a marketing partner. They don't Google. They don't ask around. <strong>They already know.</strong> They've been watching the content for months. The cinematic walks. The CEO's insights. The production quality that makes everything else look amateur. They pick up the phone and call Cander & Zanna. Not because we chased them. <strong>Because we were undeniable.</strong>
+            </p>
+            <h2 class="closing-title reveal">Cander & Zanna</h2>
+            <p class="closing-tagline reveal">Built Different. By Design.</p>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-logo">Cander & Zanna</span>
+            <p class="footer-note">Content Strategy & Brand Roadmap — Confidential Document</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== SCROLL PROGRESS ==========
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+
+        // ========== NAVBAR ==========
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.className = mobileMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileToggle.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+
+        // ========== REVEAL ON SCROLL ==========
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // ========== TABS ==========
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                const container = btn.closest('section') || btn.closest('div');
+
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                const target = document.getElementById(tabId);
+                if (target) target.classList.add('active');
+            });
+        });
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 64;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
